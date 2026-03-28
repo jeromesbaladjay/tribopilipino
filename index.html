@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribo Pilipino | Play & Learn</title>
+<link rel="icon" type="Logo.png" href="Logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Pixel Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.260.0/lucide.min.js"></script>
+    
+    <style>
+
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 1.5s infinite;
+}
+        :root {
+            --pixel-sky: #4cb2ed;
+            --pixel-water: #0078d7;
+            --pixel-sand: #e6c280;
+            --pixel-grass: #4ba34b;
+            --pixel-wood: #5c3a21;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background-color: #1a202c;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-link, .btn-pixel {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.4;
+        }
+
+        /* Pixelated Borders */
+        .pixel-border {
+            box-shadow: 
+                -4px 0 0 0 #000,
+                4px 0 0 0 #000,
+                0 -4px 0 0 #000,
+                0 4px 0 0 #000,
+                -4px -4px 0 0 #000,
+                4px -4px 0 0 #000,
+                -4px 4px 0 0 #000,
+                4px 4px 0 0 #000;
+            border-radius: 2px; /* Slight rounding to avoid sharp sub-pixel rendering issues */
+        }
+        
+        .pixel-panel-light {
+            background-color: #f7f0d6;
+            color: #111;
+            border: 4px solid #000;
+            position: relative;
+        }
+
+        .pixel-panel-dark {
+            background-color: #2d3748;
+            color: #fff;
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        /* Buttons */
+        .btn-pixel {
+            background-color: #e53e3e;
+            color: white;
+            padding: 12px 24px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 4px solid #000;
+            box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.3);
+            transition: all 0.1s ease-in-out;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-pixel:hover {
+            background-color: #fc8181;
+            transform: scale(1.05);
+        }
+        .btn-pixel:active {
+            box-shadow: inset 4px 4px 0px 0px rgba(0,0,0,0.3);
+            transform: scale(0.95);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { border-color: #fff; }
+            50% { border-color: #f6e05e; }
+            100% { border-color: #fff; }
+        }
+        .animate-pulse-border {
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 0; }
+        }
+
+        /* Island Hero Background */
+        .hero-bg {
+            background: linear-gradient(to bottom, var(--pixel-sky) 0%, var(--pixel-sky) 60%, var(--pixel-water) 60%, var(--pixel-water) 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Pixel Clouds */
+        .pixel-cloud {
+            position: absolute;
+            background: white;
+            width: 60px;
+            height: 20px;
+            box-shadow: 
+                20px -10px 0 white,
+                40px 0 0 white,
+                -10px 10px 0 white,
+                10px 10px 0 white,
+                30px 10px 0 white,
+                50px 10px 0 white;
+            opacity: 0.8;
+            animation: float 6s infinite alternate;
+        }
+
+        /* Custom SVG Background patterns to mimic pixel art water */
+        .water-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background-image: radial-gradient(#ffffff33 2px, transparent 2px);
+            background-size: 20px 20px;
+            animation: wave 2s linear infinite;
+            z-index: -1;
+        }
+
+        /* Pixel Divider */
+        .pixel-divider {
+            height: 30px;
+            background-image: linear-gradient(45deg, var(--pixel-grass) 25%, transparent 25%), 
+                              linear-gradient(-45deg, var(--pixel-grass) 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, var(--pixel-wood) 75%), 
+                              linear-gradient(-45deg, transparent 75%, var(--pixel-wood) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: var(--pixel-wood);
+            border-top: 4px solid #000;
+            border-bottom: 4px solid #000;
+        }
+
+        .active-link {
+            color: #f6e05e !important;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 6px;
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 300px;
+            border-bottom: 4px solid #000;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-400 selection:text-black">
+
+<!-- Navigation -->
+<nav class="fixed w-full z-50 bg-gray-900 border-b-4 border-black text-white top-0 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex-shrink-0 flex items-center justify-center md:justify-start cursor-pointer" onclick="window.scrollTo(0,0)">
+                <h1 class="text-1xl md:text-3xl text-white tracking-widest leading-tight drop-shadow-[3px_3px_0_rgba(0,0,0,1)]">
+                    TRIBO<span class="text-yellow-400"> PILIPINO</span>
+                </h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="nav-link text-xs hover:text-yellow-400 transition-colors">HOME</a>
+                <a href="#about" class="nav-link text-xs hover:text-yellow-400 transition-colors">ABOUT</a>
+                <a href="#gameplay" class="nav-link text-xs hover:text-yellow-400 transition-colors">GAMEPLAY</a>
+                <a href="#credits" class="nav-link text-xs hover:text-yellow-400 transition-colors">CREDITS</a>
+                <a href="" class="btn-pixel bg-green-500 hover:bg-green-400 ml-4">I-Download</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- SECTION 1: HERO / HOME -->
+    <section id="home" class="hero-bg min-h-screen pt-20 flex items-center justify-center relative overflow-hidden px-4">
+        <!-- Background Elements -->
+        <div class="water-pattern"></div>
+        <div class="pixel-cloud top-24 left-10 md:left-32 scale-75 md:scale-100"></div>
+        <div class="pixel-cloud top-40 right-10 md:right-40 scale-50 md:scale-125" style="animation-delay: 1s;"></div>
+        <div class="pixel-cloud top-20 right-1/3 scale-75" style="animation-delay: 2s;"></div>
+
+       
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center max-w-4xl mx-auto mt-[-100px] animate-float">
+            <div class="inline-block bg-black/60 p-2 md:p-4 border-4 border-white mb-6 transform -rotate-2">
+                <h2 class="text-sm md:text-xl text-yellow-300 font-bold" style="text-shadow: 2px 2px 0 #000;">RPG MAKER MZ ENGINE</h2>
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl mb-6 text-white drop-shadow-[4px_4px_0_rgba(0,0,0,1)] tracking-widest leading-tight">
+                TRIBO<br/><span class="text-yellow-400">PILIPINO</span>
+            </h1>
+            
+            <p class="text-2xl md:text-4xl mb-10 text-white font-bold max-w-2xl mx-auto bg-black/50 p-4 border-2 border-black rounded shadow-[4px_4px_0px_#000]">
+                "Halina't Maglaro, Matuto Patungkol sa Tribo ng Pilipino"
+            </p>
+            
+            <a href="" class="btn-pixel text-lg md:text-xl px-8 py-4 animate-pulse-border bg-blue-600 hover:bg-blue-500">
+                I-Download
+            </a>
+        </div>
+    </section>
+
+
+
+    <!-- SECTION 2: ABOUT THE GAME -->
+    <section id="about" class="bg-[#8B4513] py-20 px-4 relative border-b-8 border-black">
+        <!-- Background Pattern (Wood Texture) -->
+        <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(90deg, transparent, transparent 20px, #000 20px, #000 22px);"></div>
+        
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-yellow-400 drop-shadow-[3px_3px_0_#000] mb-4">ABOUT</h2>
+                <div class="w-24 h-2 bg-yellow-400 mx-auto border-2 border-black"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <!-- Text Panel -->
+                <div class="pixel-panel-light p-6 md:p-10 shadow-[8px_8px_0px_#000]">
+                    <div class="absolute -top-4 -left-4 bg-red-500 p-2 border-4 border-black transform -rotate-6">
+                        <i data-lucide="book-open" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl mb-6 text-black border-b-4 border-dashed border-gray-400 pb-2">ALAMIN ANG KULTURA</h3>
+                    <p class="text-2xl md:text-3xl leading-relaxed text-gray-800 font-bold mb-6">
+                        Ang application na ito ay idinisenyo upang magbigay ng pansin at pagpapahalaga sa bawat kultura, kaugalian, kasanayan, at pamumuhay ng mga tribo sa Pilipinas.
+                    </p>
+                    <p class="text-xl text-gray-700 bg-yellow-200 p-3 border-2 border-black">
+                        <strong>Mission:</strong> Tuklasin ang mapa ng Pilipinas at makisalamuha sa iba't ibang lugar!
+                    </p>
+                </div>
+
+                <!-- Graphic Panel -->
+                <div class="pixel-panel-dark p-6 md:p-10 shadow-[8px_8px_0px_#000] flex flex-col items-center justify-center text-center h-full border-white">
+    			<img src="Logo.png" alt="Logo.png" class="w-100 h-100 mb-6 animate-float object-contain">
+		</div>
+            </div>
+        </div>
+    </section>
+
+<!-- SECTION 2: GAME DETAILS -->
+<section id="about" class="bg-white py-20 px-4 relative border-b-8 border-black">
+    
+    <div class="max-w-5xl mx-auto relative z-10">
+        <div class="grid grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <!-- Graphic Panel (Logo on the Left) -->
+            <div class="pixel-panel-dark p-6 md:p-10 shadow-[8px_8px_0px_#000] flex flex-col items-center justify-center text-center h-full border-white">
+                <img src="Image Cont.png" alt="Mapa ng Pilipinas" class="w-100 h-100 mb-6 animate-float object-contain">
+            </div>
+
+
+            <!-- Text Panel (Content on the Right) -->
+            <div class="pixel-panel-light p-6 md:p-10 shadow-[8px_8px_0px_#000]">
+                <div class="absolute -top-4 -left-4 bg-red-500 p-2 border-4 border-black transform -rotate-6">
+                    <i data-lucide="book-open" class="text-white"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl mb-6 text-black border-b-4 border-dashed border-gray-400 pb-2">MATUTO</h3>
+                <p class="text-2xl md:text-3xl leading-relaxed text-gray-800 font-bold mb-6">
+                    Magkaroon ng mas malalim at mas komprehensibong pag-unawa sa iba't ibang Tribo ng Pilipinas sa pamamagitan ng pagkolekta at pagsusuri ng mas maraming impormasyon tungkol sa kanila. Kasama rito ang kanilang natatanging kultura, tradisyon, paniniwala, wika, pamumuhay, kasaysayan, sining, musika, sayaw, pananamit, at mga ritwal.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="h-4 bg-yellow-400 border-b-4 border-black"></div>
+ <!-- SECTION 3: HOW TO PLAY / GAMEPLAY -->
+<section id="gameplay" class="relative py-20 px-4 overflow-hidden">
+    
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+        <img src="BG.jpg" alt="Background" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Black Overlay (85%) -->
+    <div class="absolute inset-0 bg-black opacity-85"></div>
+
+    <!-- Floating pixel stars -->
+    <div class="absolute top-10 left-10 w-2 h-2 bg-white animate-ping"></div>
+    <div class="absolute top-40 right-20 w-3 h-3 bg-yellow-300 animate-ping" style="animation-duration: 3s;"></div>
+    <div class="absolute bottom-20 left-1/4 w-2 h-2 bg-white animate-ping" style="animation-duration: 2s;"></div>
+
+    <!-- Content -->
+    <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl text-green-400 drop-shadow-[3px_3px_0_#000] mb-4">KAALAMAN PATUNGKOL SA LARO</h2>
+            <p class="text-2xl text-gray-300">Mga hakbang para sa iyong paglalakbay</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+
+  
+
+<!-- Step 1 -->
+<div class="pixel-panel-light p-6 text-center shadow-[6px_6px_0px_#000] transform transition hover:-translate-y-2">
+    <!-- SVG Tree -->
+    <svg class="w-20 h-20 mx-auto mb-4 animate-bounce-slow" viewBox="0 0 32 32">
+      <rect x="12" y="2" width="8" height="8" fill="#2f855a"/>
+      <rect x="8" y="6" width="16" height="8" fill="#38a169"/>
+      <rect x="10" y="10" width="12" height="6" fill="#48bb78"/>
+      <rect x="14" y="16" width="4" height="10" fill="#8b5a2b"/>
+    </svg>
+
+    <i data-lucide="users" class="w-12 h-12 mx-auto text-blue-600 mb-4"></i>
+    <h3 class="text-sm mb-2 text-black">MAMILI NG KASARIAN</h3>
+    <p class="text-xl text-gray-700 font-semibold">
+        Choose the gender for your character's identity and insert the in-game name you want to be called.
+    </p>
+</div>
+
+<!-- Step 2 -->
+<div class="pixel-panel-light p-6 text-center shadow-[6px_6px_0px_#000] transform transition hover:-translate-y-2" style="background-color: #e2e8f0;">
+    <svg class="w-20 h-20 mx-auto mb-4 animate-bounce-slow" viewBox="0 0 32 32">
+      <rect x="12" y="2" width="8" height="8" fill="#2f855a"/>
+      <rect x="8" y="6" width="16" height="8" fill="#38a169"/>
+      <rect x="10" y="10" width="12" height="6" fill="#48bb78"/>
+      <rect x="14" y="16" width="4" height="10" fill="#8b5a2b"/>
+    </svg>
+
+    <i data-lucide="anchor" class="w-12 h-12 mx-auto text-red-600 mb-4"></i>
+    <h3 class="text-sm mb-2 text-black">CAPTAIN FELIPE</h3>
+    <p class="text-xl text-gray-700 font-semibold">
+        Go to Captain Felipe's Ship. He will explain how your controller works for movement (A, B buttons).
+    </p>
+</div>
+
+<!-- Step 3 -->
+<div class="pixel-panel-light p-6 text-center shadow-[6px_6px_0px_#000] transform transition hover:-translate-y-2">
+    <svg class="w-20 h-20 mx-auto mb-4 animate-bounce-slow" viewBox="0 0 32 32">
+      <rect x="12" y="2" width="8" height="8" fill="#2f855a"/>
+      <rect x="8" y="6" width="16" height="8" fill="#38a169"/>
+      <rect x="10" y="10" width="12" height="6" fill="#48bb78"/>
+      <rect x="14" y="16" width="4" height="10" fill="#8b5a2b"/>
+    </svg>
+
+    <i data-lucide="heart-handshake" class="w-12 h-12 mx-auto text-green-600 mb-4"></i>
+    <h3 class="text-sm mb-2 text-black">TULUNGAN SI ANNA</h3>
+    <p class="text-xl text-gray-700 font-semibold">
+        While walking, help Anna by feeding the angry wild boar ('Baboy Ramo') to ensure her safety.
+    </p>
+</div>
+
+<!-- Step 4 -->
+<div class="pixel-panel-light p-6 text-center shadow-[6px_6px_0px_#000] transform transition hover:-translate-y-2" style="background-color: #e2e8f0;">
+    <svg class="w-20 h-20 mx-auto mb-4 animate-bounce-slow" viewBox="0 0 32 32">
+      <rect x="12" y="2" width="8" height="8" fill="#2f855a"/>
+      <rect x="8" y="6" width="16" height="8" fill="#38a169"/>
+      <rect x="10" y="10" width="12" height="6" fill="#48bb78"/>
+      <rect x="14" y="16" width="4" height="10" fill="#8b5a2b"/>
+    </svg>
+
+    <i data-lucide="wheat" class="w-12 h-12 mx-auto text-yellow-600 mb-4"></i>
+    <h3 class="text-sm mb-2 text-black">MEET GANNO</h3>
+    <p class="text-xl text-gray-700 font-semibold">
+        Meet Ganno for a mission: Collect Rice, Corn, and Cashew seeds in the region of Kalinga.
+    </p>
+</div>
+
+        </div>
+        
+        <div class="mt-16 text-center">
+            <div class="inline-block bg-black p-4 border-4 border-white shadow-[8px_8px_0_#f6e05e]">
+                <h3 class="text-yellow-400 text-lg md:text-xl mb-2">SYSTEM REQUIREMENTS</h3>
+                <p class="text-white text-xl">Platform: Android / Mobile (Apache Cordova)</p>
+                <p class="text-gray-400 text-lg">Game Engine: RPG Maker MZ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION DIVIDER -->
+    <div class="h-4 bg-yellow-400 border-b-4 border-black"></div>
+
+
+ <!-- SECTION 4: CREDITS -->
+<section id="credits" class="relative py-20 px-4 border-t-8 border-black overflow-hidden">
+
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+        <img src="BG2.png" alt="Credits Background" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Black Overlay (90%) -->
+    <div class="absolute inset-0 bg-black/90"></div>
+
+    <!-- Content -->
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+
+     <!-- Pixelated Map Icon -->
+<div class="mx-auto w-16 h-16 mb-6 relative">
+    <svg viewBox="0 0 32 32" class="w-full h-full animate-bounce pixel-art" xmlns="http://www.w3.org/2000/svg">
+        
+        <!-- Map Panels -->
+        <rect x="2" y="6" width="8" height="20" fill="#c6f6d5" stroke="#000" stroke-width="1"/>
+        <rect x="10" y="4" width="8" height="20" fill="#9ae6b4" stroke="#000" stroke-width="1"/>
+        <rect x="18" y="6" width="8" height="20" fill="#68d391" stroke="#000" stroke-width="1"/>
+        
+        <!-- Fold Lines -->
+        <line x1="10" y1="4" x2="10" y2="24" stroke="#000" stroke-width="1"/>
+        <line x1="18" y1="6" x2="18" y2="26" stroke="#000" stroke-width="1"/>
+        
+        <!-- Path (Trail) -->
+        <rect x="6" y="18" width="2" height="2" fill="#805ad5"/>
+        <rect x="10" y="16" width="2" height="2" fill="#805ad5"/>
+        <rect x="14" y="18" width="2" height="2" fill="#805ad5"/>
+        <rect x="18" y="14" width="2" height="2" fill="#805ad5"/>
+        <rect x="22" y="16" width="2" height="2" fill="#805ad5"/>
+        
+        <!-- Location Marker -->
+        <rect x="14" y="10" width="4" height="4" fill="#e53e3e"/>
+        
+    </svg>
+</div>
+
+        <h2 class="text-4xl md:text-5xl text-white font-extrabold tracking-wider drop-shadow-[4px_4px_0_#000] mb-12 pixel-font">
+            CREDITS
+        </h2>
+
+        <!-- Single Column -->
+        <div class="space-y-12">
+
+            <!-- MUSIC & AUDIO 1 -->
+            <div class="bg-[#1a202c]/80 border-4 border-white p-8 shadow-[6px_6px_0_#000] text-left pixel-font">
+                <h3 class="text-yellow-400 text-2xl mb-4 border-b-4 border-yellow-400 pb-2 inline-block">
+                    MUSIC & AUDIO
+                </h3>
+                <ul class="space-y-3 text-white font-bold">
+                    <li class="flex items-center"> BAGUIO, LOUIS CEZAR R.</li>
+                    <li class="flex items-center"> BALADJAY, JEROME S.</li>
+                    <li class="flex items-center"> RIÑON, CAMILLE AIYA A.</li>
+                    <li class="flex items-center"> SALUD, JOSHUA P.</li>
+                </ul>
+            </div>
+
+            <!-- MUSIC & AUDIO 2 -->
+            <div class="bg-[#1a202c]/80 border-4 border-white p-8 shadow-[6px_6px_0_#000] text-left pixel-font">
+                <h3 class="text-pink-400 text-2xl mb-4 border-b-4 border-pink-400 pb-2 inline-block">
+                    MUSIC & AUDIO
+                </h3>
+                <ul class="space-y-3 text-white font-bold">
+                    <li class="flex items-center"> DIGYA AFRICAN - KEVIN MACLEAD ROYALTY FREE</li>
+                    <li class="flex items-center"> UNA - KUNTAW MINDANAO</li>
+                    <li class="flex items-center"> PILIIN MO ANG PILIPINAS - ANGELINE QUINTO</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Custom Styles -->
+<style>
+    /* Pixel font (use any pixel-style font you have or Google Fonts) */
+    .pixel-font {
+        font-family: 'Press Start 2P', cursive;
+    }
+
+    /* Pixelated icons */
+    .pixel-icon {
+        image-rendering: pixelated;
+    }
+
+    /* Pixelated float animation for icon */
+    .pixel-art {
+        image-rendering: pixelated;
+    }
+</style>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8 border-t-8 border-yellow-500 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-2xl text-yellow-500 mb-4" style="font-family: 'Press Start 2P', cursive;">TRIBO PILIPINO</h2>
+            <p class="text-xl text-gray-400 mb-4">Halina't Maglaro, Matuto Patungkol sa Tribo ng Pilipino</p>
+            <div class="text-gray-600 text-lg">
+                &copy; 2020 TRIBO PILIPINO. All rights reserved.
+            </div>
+            <button onclick="window.scrollTo(0,0)" class="mt-8 text-gray-400 hover:text-white flex items-center justify-center mx-auto transition-colors">
+                <i data-lucide="arrow-up-circle" class="w-8 h-8 mr-2"></i>
+                <span style="font-family: 'Press Start 2P', cursive; font-size: 0.6rem;">BACK TO TOP</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('open');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+            });
+        });
+
+        // Scrollspy - Update active navigation link on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Add a small offset to trigger earlier
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active-link');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
